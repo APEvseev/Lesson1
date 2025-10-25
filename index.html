@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Два пончика и чашка кофе - Ваша любимая кофейня</title>
+    <style>
+        /* CSS-переменные для легкого управления цветовой схемой */
+        :root {
+            --primary-brown: #6F4E37; /* Кофейный */
+            --secondary-brown: #A0522D; /* Сиена */
+            --background-cream: #F5F5DC; /* Бежевый */
+            --text-dark: #3D2B1F; /* Темно-коричневый */
+            --accent-cream: #FFF8E7; /* Светло-кремовый */
+            --white: #FFFFFF;
+        }
+
+        /* Общие стили и сброс */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Включаем плавную прокрутку */
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--background-cream);
+            color: var(--text-dark);
+        }
+
+        /* Утилитарный класс для контейнеров */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--primary-brown);
+        }
+
+        section {
+            padding: 60px 0;
+        }
+        
+        /* Стили для Header и Навигации */
+        .main-header {
+            background-color: var(--primary-brown);
+            color: var(--accent-cream);
+            padding: 1rem 0;
+            position: sticky; /* Закрепленное меню */
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Для мобильных устройств */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-cream);
+            text-decoration: none;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .main-nav a {
+            color: var(--accent-cream);
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .main-nav a:hover {
+            color: var(--secondary-brown);
+        }
+
+        /* Главный раздел (Hero) */
+        #hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1511920183353-309c13205335?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-brown);
+            color: var(--white);
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-brown);
+            transform: translateY(-3px);
+        }
+
+        /* Раздел "О нас" */
+        #about {
+            background-color: var(--accent-cream);
+        }
+
+        #about .container p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        /* Раздел "Меню" */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item h3 {
+            color: var(--primary-brown);
+            font-size: 1.5rem;
+        }
+        
+        .menu-item .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--secondary-brown);
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* Раздел "Контакты" */
+        #contact {
+            background-color: var(--accent-cream);
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 500px;
+            margin: 20px auto 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+        }
+
+        .contact-info strong {
+            color: var(--primary-brown);
+        }
+
+        /* Адаптивность (Mobile-First) */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+
+            .main-header .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .main-nav ul {
+                justify-content: center;
+                width: 100%;
+            }
+
+            #hero {
+                height: 70vh;
+            }
+
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+
+            #hero p {
+                font-size: 1.1rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка с навигацией -->
+    <header class="main-header">
+        <div class="container">
+            <a href="#hero" class="logo">Два пончика и чашка кофе</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#menu">Меню</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главный раздел -->
+        <section id="hero">
+            <h1>Ваш идеальный день начинается здесь</h1>
+            <p>Свежесваренный кофе и самые нежные пончики в городе, созданные с любовью и страстью.</p>
+            <a href="#menu" class="cta-button">Посмотреть меню</a>
+        </section>
+
+        <!-- Раздел "О нас" -->
+        <section id="about">
+            <div class="container">
+                <h2>Наша история</h2>
+                <p>
+                    «Два пончика и чашка кофе» — это не просто кофейня, это место, где каждый гость чувствует себя как дома. Наша история началась с простой мечты: создать уютный уголок, где можно насладиться настоящим вкусом свежесваренного кофе и домашней выпечки. Мы используем только лучшие зерна и натуральные ингредиенты, потому что верим, что качество — это главный секрет отличного настроения.
+                </p>
+            </div>
+        </section>
+
+        <!-- Раздел "Меню" -->
+        <section id="menu">
+            <div class="container">
+                <h2>Наши фирменные напитки</h2>
+                <div class="menu-grid">
+                    <!-- Карточка 1 -->
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e23d?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=600" alt="Латте с карамелью">
+                        <div class="menu-item-content">
+                            <h3>Латте «Сладкая карамель»</h3>
+                            <p>Нежный эспрессо с вспененным молоком и домашним карамельным сиропом.</p>
+                            <span class="price">250 руб.</span>
+                        </div>
+                    </div>
+                    <!-- Карточка 2 -->
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1557006094-34c0b5f599f8?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=600" alt="Капучино с шоколадом">
+                        <div class="menu-item-content">
+                            <h3>Капучино «Шоколадный восторг»</h3>
+                            <p>Классический капучино, украшенный тертым бельгийским шоколадом.</p>
+                            <span class="price">230 руб.</span>
+                        </div>
+                    </div>
+                    <!-- Карточка 3 -->
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1621282124578-84a8b7c3e7b8?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=600" alt="Раф с лавандой">
+                        <div class="menu-item-content">
+                            <h3>Раф «Лавандовые сны»</h3>
+                            <p>Сливочный кофе с добавлением натурального лавандового сиропа для ценителей.</p>
+                            <span class="price">280 руб.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел "Контакты" -->
+        <section id="contact">
+            <div class="container">
+                <h2>Как нас найти</h2>
+                <div class="contact-info">
+                    <p><strong>Адрес:</strong> г. Москва, ул. Уютная, д. 15</p>
+                    <p><strong>Телефон:</strong> +7 (495) 123-45-67</p>
+                    <p><strong>Часы работы:</strong><br>
+                       Пн-Пт: с 8:00 до 21:00<br>
+                       Сб-Вс: с 9:00 до 22:00
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
